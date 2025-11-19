@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Models and Data
+models/
+data/
+*.gguf
+
+# OS
+.DS_Store

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+langchain-community
+chromadb
+sentence-transformers
+llama-cpp-python
+pypdf
+python-multipart
+huggingface_hub
+requests
