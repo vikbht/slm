@@ -1,0 +1,28 @@
+graph TB
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Container View: Offline SLM RAG App"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>User</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>A user who wants to chat with<br />their documents offline.</div>"]
+    style 1 fill:#08427b,stroke:#052e56,color:#ffffff
+
+    subgraph 2 ["Offline SLM RAG App"]
+      style 2 fill:#ffffff,stroke:#0b4884,color:#0b4884
+
+      10["<div style='font-weight: bold'>SLM Model</div><div style='font-size: 70%; margin-top: 0px'>[Container: Llama-cpp-python (GGUF)]</div><div style='font-size: 80%; margin-top:10px'>Runs the quantized language<br />model locally.</div>"]
+      style 10 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      3["<div style='font-weight: bold'>Frontend</div><div style='font-size: 70%; margin-top: 0px'>[Container: Streamlit (Python)]</div><div style='font-size: 80%; margin-top:10px'>Provides the chat UI and<br />document upload.</div>"]
+      style 3 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      4["<div style='font-weight: bold'>Backend API</div><div style='font-size: 70%; margin-top: 0px'>[Container: FastAPI (Python)]</div><div style='font-size: 80%; margin-top:10px'>Handles business logic, RAG,<br />and LLM inference.</div>"]
+      style 4 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      9[("<div style='font-weight: bold'>Vector Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: ChromaDB (File-based)]</div><div style='font-size: 80%; margin-top:10px'>Stores document embeddings<br />for retrieval.</div>")]
+      style 9 fill:#438dd5,stroke:#2e6295,color:#ffffff
+    end
+
+    1-. "<div>Uses</div><div style='font-size: 70%'>[HTTP]</div>" .->3
+    3-. "<div>Calls API</div><div style='font-size: 70%'>[JSON/HTTP]</div>" .->4
+    4-. "<div>Persists embeddings to</div><div style='font-size: 70%'>[In-process API]</div>" .->9
+    4-. "<div>Infers</div><div style='font-size: 70%'>[In-process API]</div>" .->10
+
+  end

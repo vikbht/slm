@@ -56,6 +56,9 @@ streamlit run frontend/app.py --server.port 8501
 3.  Click "Ingest Document".
 4.  Ask questions in the chat interface.
 
+## Architecture
+See [archdocs/architecture.md](archdocs/architecture.md) for C4 model diagrams.
+
 ## Configuration & Model Swapping
 
 The application uses `backend/config.py` to manage settings. You can easily swap the SLM model by updating this file.

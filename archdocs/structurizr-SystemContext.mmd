@@ -1,0 +1,14 @@
+graph TB
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["System Context View: Offline SLM RAG App"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>User</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>A user who wants to chat with<br />their documents offline.</div>"]
+    style 1 fill:#08427b,stroke:#052e56,color:#ffffff
+    2["<div style='font-weight: bold'>Offline SLM RAG App</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Allows users to ingest<br />documents and chat with them<br />using a local SLM.</div>"]
+    style 2 fill:#1168bd,stroke:#0b4884,color:#ffffff
+
+    1-. "<div>Uses</div><div style='font-size: 70%'>[HTTP]</div>" .->2
+
+  end

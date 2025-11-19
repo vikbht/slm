@@ -1,0 +1,39 @@
+graph TB
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Component View: Offline SLM RAG App - Backend API"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    subgraph 2 ["Offline SLM RAG App"]
+      style 2 fill:#ffffff,stroke:#0b4884,color:#0b4884
+
+      subgraph 4 ["Backend API"]
+        style 4 fill:#ffffff,stroke:#2e6295,color:#2e6295
+
+        5["<div style='font-weight: bold'>API Handler</div><div style='font-size: 70%; margin-top: 0px'>[Component: FastAPI]</div><div style='font-size: 80%; margin-top:10px'>Exposes /ingest and /chat<br />endpoints.</div>"]
+        style 5 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        6["<div style='font-weight: bold'>RAG Engine</div><div style='font-size: 70%; margin-top: 0px'>[Component: rag.py]</div><div style='font-size: 80%; margin-top:10px'>Handles document parsing,<br />chunking, and embedding.</div>"]
+        style 6 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        7["<div style='font-weight: bold'>SLM Wrapper</div><div style='font-size: 70%; margin-top: 0px'>[Component: llm.py]</div><div style='font-size: 80%; margin-top:10px'>Manages model loading and<br />prompt formatting.</div>"]
+        style 7 fill:#85bbf0,stroke:#5d82a8,color:#000000
+        8["<div style='font-weight: bold'>Config</div><div style='font-size: 70%; margin-top: 0px'>[Component: config.py]</div><div style='font-size: 80%; margin-top:10px'>Centralized configuration.</div>"]
+        style 8 fill:#85bbf0,stroke:#5d82a8,color:#000000
+      end
+
+      10["<div style='font-weight: bold'>SLM Model</div><div style='font-size: 70%; margin-top: 0px'>[Container: Llama-cpp-python (GGUF)]</div><div style='font-size: 80%; margin-top:10px'>Runs the quantized language<br />model locally.</div>"]
+      style 10 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      3["<div style='font-weight: bold'>Frontend</div><div style='font-size: 70%; margin-top: 0px'>[Container: Streamlit (Python)]</div><div style='font-size: 80%; margin-top:10px'>Provides the chat UI and<br />document upload.</div>"]
+      style 3 fill:#438dd5,stroke:#2e6295,color:#ffffff
+      9[("<div style='font-weight: bold'>Vector Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: ChromaDB (File-based)]</div><div style='font-size: 80%; margin-top:10px'>Stores document embeddings<br />for retrieval.</div>")]
+      style 9 fill:#438dd5,stroke:#2e6295,color:#ffffff
+    end
+
+    3-. "<div>Calls API</div><div style='font-size: 70%'>[JSON/HTTP]</div>" .->5
+    5-. "<div>Uses for ingestion & search</div><div style='font-size: 70%'></div>" .->6
+    5-. "<div>Uses for generation</div><div style='font-size: 70%'></div>" .->7
+    6-. "<div>Persists embeddings to</div><div style='font-size: 70%'>[In-process API]</div>" .->9
+    6-. "<div>Reads settings</div><div style='font-size: 70%'></div>" .->8
+    7-. "<div>Infers</div><div style='font-size: 70%'>[In-process API]</div>" .->10
+    7-. "<div>Reads settings</div><div style='font-size: 70%'></div>" .->8
+
+  end
