@@ -5,11 +5,11 @@ from pydantic import BaseModel
 from backend.rag import RAGEngine
 from backend.llm import SLMWrapper
 
+from backend.config import Config
+
 app = FastAPI()
 
 # Initialize RAG and LLM
-# Ensure model path matches download_model.py
-MODEL_PATH = "./models/Phi-3-mini-4k-instruct-q4.gguf"
 rag = RAGEngine()
 
 # Lazy load LLM to avoid startup delay if model missing
@@ -18,9 +18,9 @@ llm = None
 def get_llm():
     global llm
     if llm is None:
-        if not os.path.exists(MODEL_PATH):
+        if not os.path.exists(Config.MODEL_PATH):
             raise HTTPException(status_code=500, detail="Model not found. Please run download_model.py")
-        llm = SLMWrapper(MODEL_PATH)
+        llm = SLMWrapper(Config.MODEL_PATH)
     return llm
 
 class ChatRequest(BaseModel):

@@ -1,9 +1,11 @@
 import os
 from huggingface_hub import hf_hub_download
 
-MODEL_REPO = "microsoft/Phi-3-mini-4k-instruct-gguf"
-MODEL_FILENAME = "Phi-3-mini-4k-instruct-q4.gguf"
-MODELS_DIR = "./models"
+from backend.config import Config
+
+MODEL_REPO = Config.MODEL_REPO
+MODEL_FILENAME = Config.MODEL_FILENAME
+MODELS_DIR = Config.MODELS_DIR
 
 def download_model():
     if not os.path.exists(MODELS_DIR):

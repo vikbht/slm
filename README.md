@@ -55,3 +55,26 @@ streamlit run frontend/app.py --server.port 8501
 2.  Upload a PDF or Text file in the sidebar.
 3.  Click "Ingest Document".
 4.  Ask questions in the chat interface.
+
+## Configuration & Model Swapping
+
+The application uses `backend/config.py` to manage settings. You can easily swap the SLM model by updating this file.
+
+1.  **Edit `backend/config.py`**:
+    ```python
+    class Config:
+        MODEL_REPO = "microsoft/Phi-3-mini-4k-instruct-gguf"
+        MODEL_FILENAME = "Phi-3-mini-4k-instruct-q4.gguf"
+        PROMPT_TEMPLATE = "phi3"  # Options: phi3, chatml, llama2
+    ```
+
+2.  **Download New Model**:
+    ```bash
+    python download_model.py
+    ```
+
+3.  **Restart Application**:
+    ```bash
+    ./stop.sh
+    ./start.sh
+    ```
